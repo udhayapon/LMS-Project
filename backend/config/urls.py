@@ -25,6 +25,9 @@ urlpatterns = [
     path("api/", include("exams.urls")),
     path("api/", include("events.urls")),
 
+    # ====================teaching plans=================
+    path("api/", include("teaching_plans.urls")),
+
 ]
 
 # ================= MEDIA FILES =================
@@ -34,3 +37,4 @@ if settings.DEBUG:
         settings.MEDIA_URL,
         document_root=settings.MEDIA_ROOT
     )
+

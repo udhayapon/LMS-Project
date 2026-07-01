@@ -40,6 +40,7 @@ import Parents from "./pages/Admin/Parents";
 import Enrollments from "./pages/Admin/Enrollments";
 import Departments from "./pages/Admin/Departments";
 
+
 // ===== TEACHER =====
 import TeacherHome from "./pages/Teacher/TeacherHome";
 import SubjectDetails from "./pages/Teacher/SubjectDetails";
@@ -53,6 +54,7 @@ import StudentHome from "./pages/Student/StudentHome";
 import StudentCourses from "./pages/Student/StudentCourses";
 import StudentSubjectDetails from "./pages/Student/StudentSubjectDetails";
 import StudentGrades from "./pages/Student/StudentGrades";
+import StudentTeachingPlan from "./features/teachingplan/StudentTeachingPlan";
 
 // ===== PARENT =====
 import ParentDashboard from "./pages/Parent/ParentDashboard";
@@ -64,6 +66,8 @@ import ParentChat from "./pages/Parent/ParentChat";
 import ParentMessage from "./pages/Parent/ParentMessage";
 
 import HODDepartment from "./features/hod/HODDepartment";
+import TeacherTeachingPlan from "./features/teachingplan/TeacherTeachingPlan";
+import HODTeachingPlans from "./features/teachingplan/HODTeachingPlans";
 
 // ================= USER HELPER =================
 const getUser = () => {
@@ -272,6 +276,8 @@ function App() {
         {/* ================= TEACHING ASSIGNMENTS ================= */}
         <Route path="/teaching-assignments" element={ <ProtectedRoute adminOnly={true}><TeachingAssignments /></ProtectedRoute> }/>
         <Route path="/teacher/attendance" element={<ProtectedRoute role="teacher"><AttendanceTeacher /></ProtectedRoute>} />
+        <Route path="/teaching-plan" element={<ProtectedRoute role="teacher"><TeacherTeachingPlan /></ProtectedRoute>} />
+<Route path="/hod/teaching-plans" element={<ProtectedRoute role="teacher"><HODTeachingPlans /></ProtectedRoute>} />
         <Route path="/student/attendance" element={<ProtectedRoute role="student"><AttendanceStudent /></ProtectedRoute>} />
         <Route path="/results" element={<ProtectedRoute><Results /></ProtectedRoute>} />
 
@@ -302,7 +308,9 @@ function App() {
         <Route path="/student-progress" element={ <ProtectedRoute role="student"> <StudentProgress /> </ProtectedRoute>}/>
         <Route path="/calendar" element={<ProtectedRoute><Calendar /></ProtectedRoute>} />
        
-<Route path="/announcements" element={<ProtectedRoute><Announcements /></ProtectedRoute>} />
+       <Route path="/announcements" element={<ProtectedRoute><Announcements /></ProtectedRoute>} />
+
+       <Route path="/student/teaching-plans" element={<StudentTeachingPlan />} />
         {/* ================= PROFILE ================= */}
 
         <Route

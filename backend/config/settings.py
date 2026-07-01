@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     'attendance',
     'exams',
     'events',
+    'teaching_plans',
     # Third-party
     'rest_framework',
     'corsheaders',

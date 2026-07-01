@@ -72,11 +72,17 @@ export default function Sidebar({ open, setOpen }) {
       {name: "Dashboard",path: "/teacher"},
 
       // ================= HOD-ONLY LINK =================
-      ...(isHod ? [{ name: "My Department", path: "/my-department" }] : []),
+      ...(isHod ? [
+        { name: "My Department", path: "/my-department" },
+        { name: "Plan Approvals", path: "/hod/teaching-plans" },
+      ] : []),
 
       {
         name: "My Subjects",
         path: "/courses"
+      },
+      { name: "My Teaching Plan", 
+        path: "/teaching-plan" 
       },
       {
         name: "Timetable",
@@ -135,8 +141,11 @@ export default function Sidebar({ open, setOpen }) {
 
       {
         name: "My Subjects",
-        path:
-          "/student/courses"
+        path: "/student/courses"
+      },
+      {
+        name: "Teaching Plan",
+        path: "/student/teaching-plans"
       },
       {
         name: "Timetable",
